@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Markify",
+  "version": "1.0",
+  "description": "Save and search research paper URLs",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Markify"
+  },
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["floatingButton.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
